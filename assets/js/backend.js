@@ -155,10 +155,14 @@
         // Settings sub-tab switching
         $('.wpcrc-settings-tab').on('click', function () {
             var tab = $(this).data('tab');
+            var tabLabel = $(this).clone().children().remove().end().text().trim();
             $('.wpcrc-settings-tab').removeClass('active');
             $(this).addClass('active');
             $('.wpcrc-settings-tab-content').removeClass('active');
             $('.wpcrc-settings-tab-content[data-tab="' + tab + '"]').addClass('active');
+            if (tabLabel) {
+                $('.wpcrc-settings-status-badge').text(tabLabel);
+            }
         });
 
         // Toggle description visibility
@@ -618,14 +622,14 @@
                 '<option value=">=">&ge;</option><option value=">">&gt;</option>' +
                 '<option value="in">in</option><option value="not_in">not in</option>' +
                 '</select>' +
-                ' <input type="text" name="' + prefix + '[condition_value]" value="30" placeholder="value" style="width:100px;"/>' +
+                ' <input type="text" name="' + prefix + '[condition_value]" value="30" placeholder="value" class="wpcrc-rule-condition-val"/>' +
                 ' <span>then</span> ' +
                 '<select name="' + prefix + '[action_type]">' +
                 '<option value="boost">Boost %</option>' +
                 '<option value="penalize">Penalize %</option>' +
                 '<option value="exclude">Exclude</option>' +
                 '</select>' +
-                ' <input type="number" name="' + prefix + '[action_value]" value="50" min="0" max="500" style="width:70px;"/>' +
+                ' <input type="number" name="' + prefix + '[action_value]" value="50" min="0" max="500" class="wpcrc-rule-action-val"/>' +
                 ' <button type="button" class="wpcrc-remove-rule" title="Remove">&times;</button>' +
                 '</div>';
 

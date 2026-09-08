@@ -42,7 +42,7 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
         }
 
         function admin_menu() {
-            add_menu_page( esc_html__( 'WPC Smart Recommendations', 'wpc-smart-recommendations' ), esc_html__( 'Recommendations', 'wpc-smart-recommendations' ), 'manage_options', 'wpclever-wpcrc', [
+            add_submenu_page( 'wpclever', esc_html__( 'WPC Smart Recommendations', 'wpc-smart-recommendations' ), esc_html__( 'Recommendations', 'wpc-smart-recommendations' ), 'manage_options', 'wpclever-wpcrc', [
                     $this,
                     'admin_menu_content',
             ] );
@@ -92,6 +92,14 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
         function admin_menu_content() {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             $active_tab = sanitize_key( wp_unslash( $_GET['tab'] ?? 'settings' ) );
+
+            $tabs = [
+                'settings'   => esc_html__( 'Settings', 'wpc-smart-recommendations' ),
+                'statistics' => esc_html__( 'Statistics', 'wpc-smart-recommendations' ),
+                'status'     => esc_html__( 'Status', 'wpc-smart-recommendations' ),
+                'preview'    => esc_html__( 'Preview', 'wpc-smart-recommendations' ),
+            ];
+            $title_badge = $tabs[ $active_tab ] ?? esc_html__( 'Settings', 'wpc-smart-recommendations' );
             ?>
             <div class="wrap wpcrc-settings-wrap">
                 <!-- Header banner -->
@@ -112,6 +120,9 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
                                 </p>
                             </div>
                         </div>
+                        <?php if ( $title_badge ) : ?>
+                            <div class="wpcrc-settings-status-badge"><?php echo esc_html( $title_badge ); ?></div>
+                        <?php endif; ?>
                     </div>
                 </div>
 
@@ -121,6 +132,10 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
                         <a href="<?php echo esc_url( admin_url( 'admin.php?page=wpclever-wpcrc&tab=settings' ) ); ?>"
                            class="wpcrc-nav-item <?php echo esc_attr( $active_tab === 'settings' ? 'active' : '' ); ?>">
                             <?php esc_html_e( 'Settings', 'wpc-smart-recommendations' ); ?>
+                        </a>
+                        <a href="<?php echo esc_url( admin_url( 'admin.php?page=wpclever-wpcrc&tab=statistics' ) ); ?>"
+                           class="wpcrc-nav-item <?php echo esc_attr( $active_tab === 'statistics' ? 'active' : '' ); ?>">
+                            <?php esc_html_e( 'Statistics', 'wpc-smart-recommendations' ); ?>
                         </a>
                         <a href="<?php echo esc_url( admin_url( 'admin.php?page=wpclever-wpcrc&tab=status' ) ); ?>"
                            class="wpcrc-nav-item <?php echo esc_attr( $active_tab === 'status' ? 'active' : '' ); ?>">
@@ -143,6 +158,8 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
                     <?php
                     if ( $active_tab === 'settings' ) {
                         $this->render_settings_tab();
+                    } elseif ( $active_tab === 'statistics' ) {
+                        $this->render_statistics_tab();
                     } elseif ( $active_tab === 'status' ) {
                         $this->render_status_tab();
                     } elseif ( $active_tab === 'preview' ) {
@@ -201,7 +218,7 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
                     <button type="button" class="wpcrc-settings-tab"
                             data-tab="algorithms"><?php esc_html_e( 'Algorithms', 'wpc-smart-recommendations' ); ?></button>
                     <button type="button" class="wpcrc-settings-tab"
-                            data-tab="rules"><?php esc_html_e( 'Rules', 'wpc-smart-recommendations' ); ?></button>
+                            data-tab="rules"><?php esc_html_e( 'Rules', 'wpc-smart-recommendations' ); ?> <span class="wpcrc-tab-badge-pro">PRO</span></button>
                 </div>
 
                 <div class="wpcrc-settings-tab-content active" data-tab="general">
@@ -1061,6 +1078,34 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
                             <?php esc_html_e( 'Rules modify recommendation scores. Products matching a rule can be boosted, penalized, or excluded. Drag to reorder — rules are applied from top to bottom.', 'wpc-smart-recommendations' ); ?>
                         </p>
 
+                        <div class="wpcrc-rules-pro-notice">
+                            <div class="wpcrc-rules-pro-notice-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <div class="wpcrc-rules-pro-notice-body">
+                                <div class="wpcrc-rules-pro-notice-badge">
+                                    <?php esc_html_e( 'Premium Feature', 'wpc-smart-recommendations' ); ?>
+                                </div>
+                                <h4 class="wpcrc-rules-pro-notice-title">
+                                    <?php esc_html_e( 'Priority Rules Execution is Available in Premium', 'wpc-smart-recommendations' ); ?>
+                                </h4>
+                                <p class="wpcrc-rules-pro-notice-desc">
+                                    <?php esc_html_e( 'You can create, customize, and save priority rules below. However, scoring adjustments and product exclusion rules are executed exclusively in the Premium version. All rules configured here will be automatically applied when you upgrade to Premium.', 'wpc-smart-recommendations' ); ?>
+                                </p>
+                                <div class="wpcrc-rules-pro-notice-actions">
+                                    <a href="<?php echo esc_url( 'https://wpclever.net/downloads/smart-recommendations/' ); ?>" target="_blank" rel="noopener noreferrer" class="wpcrc-btn-pro">
+                                        <?php esc_html_e( 'Upgrade to Premium', 'wpc-smart-recommendations' ); ?>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
                         <div id="wpcrc-rules-container">
                             <?php
                             $rules = (array) Wpcrc_Helper::get_setting( 'priority_rules', [] );
@@ -1154,7 +1199,7 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
 
                 <input type="text" name="<?php echo esc_attr( $prefix ); ?>[condition_value]"
                        value="<?php echo esc_attr( $rule['condition_value'] ); ?>" placeholder="value"
-                       style="width:100px;"/>
+                       class="wpcrc-rule-condition-val"/>
 
                 <span><?php esc_html_e( 'then', 'wpc-smart-recommendations' ); ?></span>
 
@@ -1171,7 +1216,8 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
                 </select>
 
                 <input type="number" name="<?php echo esc_attr( $prefix ); ?>[action_value]"
-                       value="<?php echo esc_attr( $rule['action_value'] ); ?>" min="0" max="500" style="width:70px;"/>
+                       value="<?php echo esc_attr( $rule['action_value'] ); ?>" min="0" max="500"
+                       class="wpcrc-rule-action-val"/>
 
                 <button type="button" class="wpcrc-remove-rule"
                         title="<?php esc_attr_e( 'Remove', 'wpc-smart-recommendations' ); ?>">&times;
@@ -1480,6 +1526,13 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
                     'count'   => count( $results ),
                     'results' => $results,
             ] );
+        }
+
+        /**
+         * Render Statistics tab (Free Version - Premium Upsell).
+         */
+        protected function render_statistics_tab() {
+            include WPCRC_DIR . 'templates/admin/statistics.php';
         }
 
         /**

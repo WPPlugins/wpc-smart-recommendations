@@ -221,6 +221,16 @@ if ( ! class_exists( 'Wpcrc' ) ) {
                 }
             }
 
+            // Fallback to global best-sellers or latest products if no algorithms produced results
+            if ( empty( $frequency ) ) {
+                $fallback_ids = Wpcrc_Algorithms::get_global_fallback_products( $limit, [ $product_id ] );
+
+                foreach ( $fallback_ids as $fid ) {
+                    $frequency[ (int) $fid ] = 1;
+                    $sources[ (int) $fid ]   = [ 'fallback' ];
+                }
+            }
+
             if ( empty( $frequency ) ) {
                 return [];
             }
@@ -261,6 +271,25 @@ if ( ! class_exists( 'Wpcrc' ) ) {
 
             // Build product data array with exclusion filters
             $products = self::filter_products( $candidates, $limit, $sources );
+
+            // Fill up with more fallback products if filtered results are fewer than requested limit
+            if ( count( $products ) < $limit ) {
+                $existing_ids  = array_merge( [ $product_id ], wp_list_pluck( $products, 'id' ) );
+                $more_fallback = Wpcrc_Algorithms::get_global_fallback_products( $limit - count( $products ), $existing_ids );
+
+                if ( ! empty( $more_fallback ) ) {
+                    $more_candidates = [];
+                    $more_sources    = [];
+
+                    foreach ( $more_fallback as $fid ) {
+                        $more_candidates[ (int) $fid ] = 0.5;
+                        $more_sources[ (int) $fid ]    = [ 'fallback' ];
+                    }
+
+                    $more_products = self::filter_products( $more_candidates, $limit - count( $products ), $more_sources );
+                    $products      = array_merge( $products, $more_products );
+                }
+            }
 
             // Apply admin sort order
             $sort_order = Wpcrc_Helper::get_setting( 'sort_order', 'default' );
@@ -341,17 +370,11 @@ if ( ! class_exists( 'Wpcrc' ) ) {
                 }
             }
 
-            // Fallback for guests or users with no data: popular products
+            // Fallback for guests or users with no data: best-selling or latest products
             if ( empty( $candidates ) ) {
-                $popular = wc_get_products( [
-                        'limit'   => $limit * 2,
-                        'orderby' => 'popularity',
-                        'return'  => 'ids',
-                        'status'  => 'publish',
-                        'exclude' => $exclude,
-                ] );
+                $fallback_ids = Wpcrc_Algorithms::get_global_fallback_products( $limit * 2, $exclude );
 
-                foreach ( $popular as $pid ) {
+                foreach ( $fallback_ids as $pid ) {
                     $candidates[ $pid ] = 1.0;
                 }
             }
@@ -380,6 +403,23 @@ if ( ! class_exists( 'Wpcrc' ) ) {
             arsort( $candidates );
 
             $result = self::filter_products( $candidates, $limit );
+
+            // Fill up with more fallback products if filtered results are fewer than limit
+            if ( count( $result ) < $limit ) {
+                $existing_ids  = array_merge( $exclude, wp_list_pluck( $result, 'id' ) );
+                $more_fallback = Wpcrc_Algorithms::get_global_fallback_products( $limit - count( $result ), $existing_ids );
+
+                if ( ! empty( $more_fallback ) ) {
+                    $more_candidates = [];
+
+                    foreach ( $more_fallback as $fid ) {
+                        $more_candidates[ (int) $fid ] = 0.5;
+                    }
+
+                    $more_products = self::filter_products( $more_candidates, $limit - count( $result ) );
+                    $result        = array_merge( $result, $more_products );
+                }
+            }
 
             // Cache the result
             if ( $use_cache ) {
@@ -510,6 +550,15 @@ if ( ! class_exists( 'Wpcrc' ) ) {
                 }
             }
 
+            // Fallback for newly installed stores with no cart recommendations: best-selling or latest products
+            if ( empty( $frequency ) ) {
+                $fallback_ids = Wpcrc_Algorithms::get_global_fallback_products( $limit, $cart_pids );
+
+                foreach ( $fallback_ids as $fid ) {
+                    $frequency[ (int) $fid ] = 1.0;
+                }
+            }
+
             if ( empty( $frequency ) ) {
                 return [];
             }
@@ -528,6 +577,24 @@ if ( ! class_exists( 'Wpcrc' ) ) {
 
                 if ( count( $result ) >= $limit ) {
                     break;
+                }
+            }
+
+            // Fill up with more fallback products if visible results are fewer than limit
+            if ( count( $result ) < $limit ) {
+                $existing_ids  = array_merge( $cart_pids, array_map( function ( $p ) { return $p->get_id(); }, $result ) );
+                $more_fallback = Wpcrc_Algorithms::get_global_fallback_products( $limit - count( $result ), $existing_ids );
+
+                foreach ( $more_fallback as $fid ) {
+                    $p = wc_get_product( $fid );
+
+                    if ( $p && $p->is_visible() ) {
+                        $result[] = $p;
+                    }
+
+                    if ( count( $result ) >= $limit ) {
+                        break;
+                    }
                 }
             }
 
@@ -594,6 +661,15 @@ if ( ! class_exists( 'Wpcrc' ) ) {
                 }
             }
 
+            // Fallback for newly installed stores with no order recommendations: best-selling or latest products
+            if ( empty( $frequency ) ) {
+                $fallback_ids = Wpcrc_Algorithms::get_global_fallback_products( $limit, $order_pids );
+
+                foreach ( $fallback_ids as $fid ) {
+                    $frequency[ (int) $fid ] = 1.0;
+                }
+            }
+
             if ( empty( $frequency ) ) {
                 return [];
             }
@@ -612,6 +688,24 @@ if ( ! class_exists( 'Wpcrc' ) ) {
 
                 if ( count( $result ) >= $limit ) {
                     break;
+                }
+            }
+
+            // Fill up with more fallback products if visible results are fewer than limit
+            if ( count( $result ) < $limit ) {
+                $existing_ids  = array_merge( $order_pids, array_map( function ( $p ) { return $p->get_id(); }, $result ) );
+                $more_fallback = Wpcrc_Algorithms::get_global_fallback_products( $limit - count( $result ), $existing_ids );
+
+                foreach ( $more_fallback as $fid ) {
+                    $p = wc_get_product( $fid );
+
+                    if ( $p && $p->is_visible() ) {
+                        $result[] = $p;
+                    }
+
+                    if ( count( $result ) >= $limit ) {
+                        break;
+                    }
                 }
             }
 
@@ -1420,6 +1514,16 @@ if ( ! class_exists( 'Wpcrc' ) ) {
             if ( $scores === false ) {
                 $window = absint( Wpcrc_Helper::get_setting( 'trending_window', 14 ) );
                 $scores = Wpcrc_Algorithms::compute_trending( $window );
+            }
+
+            if ( empty( $scores ) ) {
+                // Fallback for newly installed stores with no behavioral data: best-selling or latest products
+                $fallback_ids = Wpcrc_Algorithms::get_global_fallback_products( $limit, $exclude );
+                $scores       = [];
+
+                foreach ( $fallback_ids as $fid ) {
+                    $scores[ (int) $fid ] = 1.0;
+                }
             }
 
             if ( empty( $scores ) ) {

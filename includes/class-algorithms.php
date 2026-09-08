@@ -408,41 +408,245 @@ if ( ! class_exists( 'Wpcrc_Algorithms' ) ) {
 		}
 
 		/**
-		 * Fallback: category-based recommendations.
+		 * Get global fallback products across the entire website (best-selling or latest products).
+		 * Used when no behavioral or category-specific data exists.
+		 *
+		 * @param int   $limit   Number of products to retrieve.
+		 * @param array $exclude Product IDs to exclude.
+		 *
+		 * @return int[] Array of product IDs.
+		 */
+		public static function get_global_fallback_products( $limit = 4, $exclude = [] ) {
+			$limit   = max( 1, absint( $limit ) );
+			$exclude = array_filter( array_map( 'absint', (array) $exclude ) );
+			$results = [];
+
+			$exclude_unpurchasable = Wpcrc_Helper::get_setting( 'exclude_unpurchasable', 'yes' ) === 'yes';
+			$exclude_types         = (array) Wpcrc_Helper::get_setting( 'exclude_types', [] );
+
+			// 1. Try best-selling / popular products across the entire store
+			if ( function_exists( 'wc_get_products' ) ) {
+				$popular_ids = wc_get_products( [
+					'status'  => 'publish',
+					'limit'   => $limit * 2,
+					'orderby' => 'popularity',
+					'order'   => 'DESC',
+					'return'  => 'ids',
+					'exclude' => $exclude,
+				] );
+
+				foreach ( $popular_ids as $pid ) {
+					$pid = (int) $pid;
+					$p   = wc_get_product( $pid );
+
+					if ( ! $p || $p->get_status() !== 'publish' ) {
+						continue;
+					}
+
+					if ( $exclude_unpurchasable && ( ! $p->is_purchasable() || ! $p->is_in_stock() ) ) {
+						continue;
+					}
+
+					if ( ! empty( $exclude_types ) && in_array( $p->get_type(), $exclude_types, true ) ) {
+						continue;
+					}
+
+					$results[] = $pid;
+
+					if ( count( $results ) >= $limit ) {
+						break;
+					}
+				}
+			}
+
+			// 2. If not enough best sellers (e.g. newly installed store with no sales yet), fill with latest products
+			if ( count( $results ) < $limit && function_exists( 'wc_get_products' ) ) {
+				$needed      = $limit - count( $results );
+				$all_exclude = array_unique( array_merge( $exclude, $results ) );
+
+				$latest_ids = wc_get_products( [
+					'status'  => 'publish',
+					'limit'   => $needed * 2,
+					'orderby' => 'date',
+					'order'   => 'DESC',
+					'return'  => 'ids',
+					'exclude' => $all_exclude,
+				] );
+
+				foreach ( $latest_ids as $pid ) {
+					$pid = (int) $pid;
+					$p   = wc_get_product( $pid );
+
+					if ( ! $p || $p->get_status() !== 'publish' ) {
+						continue;
+					}
+
+					if ( $exclude_unpurchasable && ( ! $p->is_purchasable() || ! $p->is_in_stock() ) ) {
+						continue;
+					}
+
+					if ( ! empty( $exclude_types ) && in_array( $p->get_type(), $exclude_types, true ) ) {
+						continue;
+					}
+
+					$results[] = $pid;
+
+					if ( count( $results ) >= $limit ) {
+						break;
+					}
+				}
+			}
+
+			// 3. Fallback using get_posts if wc_get_products returned nothing
+			if ( count( $results ) < $limit ) {
+				$needed      = $limit - count( $results );
+				$all_exclude = array_unique( array_merge( $exclude, $results ) );
+
+				$post_ids = get_posts( [
+					'post_type'      => 'product',
+					'post_status'    => 'publish',
+					'posts_per_page' => $needed * 2,
+					'post__not_in'   => $all_exclude,
+					'orderby'        => 'date',
+					'order'          => 'DESC',
+					'fields'         => 'ids',
+				] );
+
+				foreach ( $post_ids as $pid ) {
+					$pid = (int) $pid;
+					$p   = wc_get_product( $pid );
+
+					if ( ! $p || $p->get_status() !== 'publish' ) {
+						continue;
+					}
+
+					if ( $exclude_unpurchasable && ( ! $p->is_purchasable() || ! $p->is_in_stock() ) ) {
+						continue;
+					}
+
+					if ( ! empty( $exclude_types ) && in_array( $p->get_type(), $exclude_types, true ) ) {
+						continue;
+					}
+
+					$results[] = $pid;
+
+					if ( count( $results ) >= $limit ) {
+						break;
+					}
+				}
+			}
+
+			return array_slice( $results, 0, $limit );
+		}
+
+		/**
+		 * Fallback: category-based recommendations, followed by global best sellers or latest products.
 		 * Used when insufficient behavioral data exists.
 		 */
 		public static function get_fallback_recommendations( $product_id, $limit = 4 ) {
-			$product = wc_get_product( $product_id );
+			$product_id = absint( $product_id );
+			$product    = wc_get_product( $product_id );
+			$cat_ids    = $product ? $product->get_category_ids() : [];
+			$results    = [];
 
-			if ( ! $product ) {
-				return [];
-			}
+			$exclude_unpurchasable = Wpcrc_Helper::get_setting( 'exclude_unpurchasable', 'yes' ) === 'yes';
+			$exclude_types         = (array) Wpcrc_Helper::get_setting( 'exclude_types', [] );
 
-			$cat_ids = $product->get_category_ids();
-
-			if ( empty( $cat_ids ) ) {
-				return [];
-			}
-
-			$args = [
-				'post_type'      => 'product',
-				'post_status'    => 'publish',
-				'posts_per_page' => $limit,
-				'post__not_in'   => [ $product_id ],
-				'orderby'        => 'meta_value_num',
-				'meta_key'       => 'total_sales',
-				'order'          => 'DESC',
-				'tax_query'      => [
-					[
-						'taxonomy' => 'product_cat',
-						'field'    => 'term_id',
-						'terms'    => $cat_ids,
+			// 1. Try category products first if category exists
+			if ( ! empty( $cat_ids ) ) {
+				// 1a. Try popular products in the same category
+				$cat_popular = get_posts( [
+					'post_type'      => 'product',
+					'post_status'    => 'publish',
+					'posts_per_page' => $limit * 2,
+					'post__not_in'   => [ $product_id ],
+					'orderby'        => 'meta_value_num',
+					'meta_key'       => 'total_sales',
+					'order'          => 'DESC',
+					'tax_query'      => [
+						[
+							'taxonomy' => 'product_cat',
+							'field'    => 'term_id',
+							'terms'    => $cat_ids,
+						],
 					],
-				],
-				'fields'         => 'ids',
-			];
+					'fields'         => 'ids',
+				] );
 
-			return get_posts( $args );
+				foreach ( $cat_popular as $pid ) {
+					$p = wc_get_product( $pid );
+
+					if ( ! $p || $p->get_status() !== 'publish' ) {
+						continue;
+					}
+
+					if ( $exclude_unpurchasable && ( ! $p->is_purchasable() || ! $p->is_in_stock() ) ) {
+						continue;
+					}
+
+					if ( ! empty( $exclude_types ) && in_array( $p->get_type(), $exclude_types, true ) ) {
+						continue;
+					}
+
+					$results[] = (int) $pid;
+
+					if ( count( $results ) >= $limit ) {
+						break;
+					}
+				}
+
+				// 1b. If not enough, try latest products in the same category
+				if ( count( $results ) < $limit ) {
+					$cat_latest = get_posts( [
+						'post_type'      => 'product',
+						'post_status'    => 'publish',
+						'posts_per_page' => ( $limit - count( $results ) ) * 2,
+						'post__not_in'   => array_merge( [ $product_id ], $results ),
+						'orderby'        => 'date',
+						'order'          => 'DESC',
+						'tax_query'      => [
+							[
+								'taxonomy' => 'product_cat',
+								'field'    => 'term_id',
+								'terms'    => $cat_ids,
+							],
+						],
+						'fields'         => 'ids',
+					] );
+
+					foreach ( $cat_latest as $pid ) {
+						$p = wc_get_product( $pid );
+
+						if ( ! $p || $p->get_status() !== 'publish' ) {
+							continue;
+						}
+
+						if ( $exclude_unpurchasable && ( ! $p->is_purchasable() || ! $p->is_in_stock() ) ) {
+							continue;
+						}
+
+						if ( ! empty( $exclude_types ) && in_array( $p->get_type(), $exclude_types, true ) ) {
+							continue;
+						}
+
+						$results[] = (int) $pid;
+
+						if ( count( $results ) >= $limit ) {
+							break;
+						}
+					}
+				}
+			}
+
+			// 2. If still not enough (or product has no category), fall back to global best sellers or latest products
+			if ( count( $results ) < $limit ) {
+				$needed          = $limit - count( $results );
+				$exclude         = array_unique( array_merge( [ $product_id ], $results ) );
+				$global_fallback = self::get_global_fallback_products( $needed, $exclude );
+				$results         = array_unique( array_merge( $results, $global_fallback ) );
+			}
+
+			return array_slice( $results, 0, $limit );
 		}
 
 		/**

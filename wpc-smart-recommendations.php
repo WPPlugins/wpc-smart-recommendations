@@ -1,6 +1,6 @@
 <?php
 /*
-Plugin Name: WPC Smart Recommendations
+Plugin Name: WPC Smart Recommendations for WooCommerce
 Plugin URI: https://wpclever.net/
 Description: Smart product recommendations driven by real customer behavior — multi-algorithm engine with behavioral tracking & analytics.
 Author: WPClever
@@ -8,7 +8,7 @@ Author URI: https://wpclever.net
 Text Domain: wpc-smart-recommendations
 Domain Path: /languages/
 Requires Plugins: woocommerce
-Version: 1.0.1
+Version: 1.1.0
 Requires at least: 5.9
 WC requires at least: 3.0
 WC tested up to: 11.1
@@ -18,11 +18,19 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 defined('ABSPATH') || exit;
 
-!defined('WPCRC_VERSION') && define('WPCRC_VERSION', '1.0.1');
+!defined('WPCRC_VERSION') && define('WPCRC_VERSION', '1.1.0');
 !defined('WPCRC_FILE') && define('WPCRC_FILE', __FILE__);
 !defined('WPCRC_URI') && define('WPCRC_URI', plugin_dir_url(__FILE__));
 !defined('WPCRC_DIR') && define('WPCRC_DIR', plugin_dir_path(__FILE__));
 !defined('WPCRC_DB_PREFIX') && define('WPCRC_DB_PREFIX', 'wpc_rc_');
+
+// WPC Core
+require_once __DIR__ . '/includes/wpc-core/wpc-core.php';
+wpc_core_register( [
+	'file'    => __FILE__,
+	'version' => WPCRC_VERSION,
+	'prefix'  => 'wpcrc',
+] );
 
 if (!function_exists('wpcrc_init')) {
 	add_action('plugins_loaded', 'wpcrc_init', 11);

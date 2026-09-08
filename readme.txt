@@ -1,11 +1,11 @@
-=== WPC Smart Recommendations ===
+=== WPC Smart Recommendations for WooCommerce ===
 Contributors: wpclever
 Donate link: https://wpclever.net
 Tags: woocommerce, recommendations, upsell, cross-sell, related products
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,10 @@ Smart product recommendations for WooCommerce driven by customer behavior — mu
 == Description ==
 
 **WPC Smart Recommendations** is a product recommendation engine for WooCommerce. It analyzes customer shopping behavior — including items frequently purchased together, products viewed within the same browsing session, and customer affinities — to display tailored product recommendations across your store and help increase average order value.
+
+= Live demo =
+
+Visit our [live demo](https://demo.wpclever.net/wpcplant/ "live demo") here to see how this plugin works.
 
 = Why WPC Smart Recommendations? =
 
@@ -55,6 +59,16 @@ Smart product recommendations for WooCommerce driven by customer behavior — mu
 * WordPress widget support
 * HPOS (High-Performance Order Storage) compatible
 * Translation ready
+
+= Not what you needed? =
+
+Please try other plugins from us:
+
+- [WPC Product Bundles](https://wordpress.org/plugins/woo-product-bundle/ "WPC Product Bundles")
+- [WPC Composite Products](https://wordpress.org/plugins/wpc-composite-products/ "WPC Composite Products")
+- [WPC Grouped Product](https://wordpress.org/plugins/wpc-grouped-product/ "WPC Grouped Product")
+- [WPC Frequently Bought Together](https://wordpress.org/plugins/woo-bought-together/ "WPC Frequently Bought Together")
+- [WPC Force Sells](https://wordpress.org/plugins/wpc-force-sells/ "WPC Force Sells")
 
 = Quick Start Guide (Using from Scratch) =
 
@@ -161,9 +175,13 @@ Yes. All templates are located in the `/templates/` directory of the plugin. You
 
 == Changelog ==
 
+= 1.1.0 =
+* Updated: Minor CSS/JS issues in the backend
+* Updated: Compatible with WP 7.1 & Woo 11.1
+
 = 1.0.1 =
-* Update: Separate widget admin script into standalone file and enqueue properly.
-* Fix: Add missing capability and autosave checks in admin AJAX handlers and product meta saving.
+* Update: Separate widget admin script into standalone file and enqueue properly
+* Fix: Add missing capability and autosave checks in admin AJAX handlers and product meta saving
 
 = 1.0.0 =
 * Initial release
