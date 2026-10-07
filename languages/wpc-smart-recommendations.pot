@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPC Smart Recommendations for WooCommerce 1.1.0\n"
+"Project-Id-Version: WPC Smart Recommendations for WooCommerce 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpc-smart-recommendations\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-08T06:53:48+00:00\n"
+"POT-Creation-Date: 2026-10-07T08:03:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpc-smart-recommendations\n"
@@ -39,421 +39,421 @@ msgstr ""
 msgid "https://wpclever.net"
 msgstr ""
 
-#: includes/class-backend.php:45
-#: includes/class-backend.php:116
+#: includes/class-backend.php:55
+#: includes/class-backend.php:126
 msgid "WPC Smart Recommendations"
 msgstr ""
 
-#: includes/class-backend.php:45
-#: includes/class-backend.php:1575
+#: includes/class-backend.php:55
+#: includes/class-backend.php:1595
 msgid "Recommendations"
 msgstr ""
 
-#: includes/class-backend.php:97
-#: includes/class-backend.php:102
-#: includes/class-backend.php:134
-#: includes/class-backend.php:1563
+#: includes/class-backend.php:107
+#: includes/class-backend.php:112
+#: includes/class-backend.php:144
+#: includes/class-backend.php:1583
 msgid "Settings"
 msgstr ""
 
-#: includes/class-backend.php:98
-#: includes/class-backend.php:138
+#: includes/class-backend.php:108
+#: includes/class-backend.php:148
 msgid "Statistics"
 msgstr ""
 
-#: includes/class-backend.php:99
-#: includes/class-backend.php:142
-#: includes/class-backend.php:1413
+#: includes/class-backend.php:109
+#: includes/class-backend.php:152
+#: includes/class-backend.php:1433
 msgid "Status"
 msgstr ""
 
-#: includes/class-backend.php:100
-#: includes/class-backend.php:146
+#: includes/class-backend.php:110
+#: includes/class-backend.php:156
 #: templates/admin/statistics.php:103
 msgid "Preview"
 msgstr ""
 
-#: includes/class-backend.php:119
+#: includes/class-backend.php:129
 msgid "Smart product recommendations with behavioral tracking and personalization."
 msgstr ""
 
-#: includes/class-backend.php:153
+#: includes/class-backend.php:163
 msgid "Settings saved successfully."
 msgstr ""
 
-#: includes/class-backend.php:209
+#: includes/class-backend.php:219
 msgid "General"
 msgstr ""
 
-#: includes/class-backend.php:211
+#: includes/class-backend.php:221
 msgid "Personalized"
 msgstr ""
 
-#: includes/class-backend.php:213
+#: includes/class-backend.php:223
 msgid "Product Page"
 msgstr ""
 
-#: includes/class-backend.php:215
+#: includes/class-backend.php:225
 msgid "Trending"
 msgstr ""
 
-#: includes/class-backend.php:217
+#: includes/class-backend.php:227
 msgid "Cart & Checkout"
 msgstr ""
 
-#: includes/class-backend.php:219
+#: includes/class-backend.php:229
 msgid "Algorithms"
 msgstr ""
 
-#: includes/class-backend.php:221
+#: includes/class-backend.php:231
 msgid "Rules"
 msgstr ""
 
-#: includes/class-backend.php:226
+#: includes/class-backend.php:236
 msgid "General Settings"
 msgstr ""
 
-#: includes/class-backend.php:228
+#: includes/class-backend.php:238
 msgid "These settings apply globally to all recommendation contexts (product page, personalized popup, shortcodes)."
 msgstr ""
 
-#: includes/class-backend.php:232
+#: includes/class-backend.php:242
 msgid "Sort order"
 msgstr ""
 
-#: includes/class-backend.php:236
+#: includes/class-backend.php:246
 msgid "Default (by relevance)"
 msgstr ""
 
-#: includes/class-backend.php:239
+#: includes/class-backend.php:249
 msgid "Price: Low to High"
 msgstr ""
 
-#: includes/class-backend.php:242
+#: includes/class-backend.php:252
 msgid "Price: High to Low"
 msgstr ""
 
-#: includes/class-backend.php:246
+#: includes/class-backend.php:256
 msgid "How recommended products are sorted in the list."
 msgstr ""
 
-#: includes/class-backend.php:251
+#: includes/class-backend.php:261
 msgid "Exclude unpurchasable products"
 msgstr ""
 
-#: includes/class-backend.php:256
-#: includes/class-backend.php:332
-#: includes/class-backend.php:946
-#: includes/class-backend.php:961
-#: includes/class-backend.php:976
-#: includes/class-backend.php:995
-#: includes/class-backend.php:1014
-#: includes/class-backend.php:1033
-#: includes/class-backend.php:1047
-#: includes/class-backend.php:1059
+#: includes/class-backend.php:266
+#: includes/class-backend.php:342
+#: includes/class-backend.php:956
+#: includes/class-backend.php:971
+#: includes/class-backend.php:986
+#: includes/class-backend.php:1005
+#: includes/class-backend.php:1024
+#: includes/class-backend.php:1043
+#: includes/class-backend.php:1057
+#: includes/class-backend.php:1069
 msgid "Yes"
 msgstr ""
 
-#: includes/class-backend.php:259
-#: includes/class-backend.php:271
-#: includes/class-backend.php:333
-#: includes/class-backend.php:429
-#: includes/class-backend.php:949
-#: includes/class-backend.php:964
-#: includes/class-backend.php:977
-#: includes/class-backend.php:996
-#: includes/class-backend.php:1015
-#: includes/class-backend.php:1036
-#: includes/class-backend.php:1048
-#: includes/class-backend.php:1062
+#: includes/class-backend.php:269
+#: includes/class-backend.php:281
+#: includes/class-backend.php:343
+#: includes/class-backend.php:439
+#: includes/class-backend.php:959
+#: includes/class-backend.php:974
+#: includes/class-backend.php:987
+#: includes/class-backend.php:1006
+#: includes/class-backend.php:1025
+#: includes/class-backend.php:1046
+#: includes/class-backend.php:1058
+#: includes/class-backend.php:1072
 msgid "No"
 msgstr ""
 
-#: includes/class-backend.php:263
+#: includes/class-backend.php:273
 msgid "Hide out-of-stock and non-purchasable products from recommendations."
 msgstr ""
 
-#: includes/class-backend.php:267
+#: includes/class-backend.php:277
 msgid "Exclude recently purchased"
 msgstr ""
 
-#: includes/class-backend.php:272
+#: includes/class-backend.php:282
 msgid "Last 7 days"
 msgstr ""
 
-#: includes/class-backend.php:275
+#: includes/class-backend.php:285
 msgid "Last 14 days"
 msgstr ""
 
-#: includes/class-backend.php:278
+#: includes/class-backend.php:288
 msgid "Last 30 days"
 msgstr ""
 
-#: includes/class-backend.php:281
+#: includes/class-backend.php:291
 msgid "Last 60 days"
 msgstr ""
 
-#: includes/class-backend.php:284
+#: includes/class-backend.php:294
 msgid "Last 90 days"
 msgstr ""
 
-#: includes/class-backend.php:288
+#: includes/class-backend.php:298
 msgid "Hide products the logged-in user has already purchased within this period."
 msgstr ""
 
-#: includes/class-backend.php:292
+#: includes/class-backend.php:302
 msgid "Exclude product types"
 msgstr ""
 
-#: includes/class-backend.php:306
+#: includes/class-backend.php:316
 msgid "Selected product types will be excluded from recommendations."
 msgstr ""
 
-#: includes/class-backend.php:311
+#: includes/class-backend.php:321
 msgid "Product link"
 msgstr ""
 
-#: includes/class-backend.php:315
+#: includes/class-backend.php:325
 msgid "Same tab"
 msgstr ""
 
-#: includes/class-backend.php:318
+#: includes/class-backend.php:328
 msgid "New tab"
 msgstr ""
 
-#: includes/class-backend.php:321
+#: includes/class-backend.php:331
 msgid "Quick View popup"
 msgstr ""
 
-#: includes/class-backend.php:325
+#: includes/class-backend.php:335
 msgid "How product links open in recommendation widgets. Quick View requires WPC Smart Quick View plugin."
 msgstr ""
 
-#: includes/class-backend.php:329
+#: includes/class-backend.php:339
 msgid "Social proof badges"
 msgstr ""
 
-#: includes/class-backend.php:336
+#: includes/class-backend.php:346
 msgid "Show micro-copy like \"🔥 12 people bought this today\" on recommended products."
 msgstr ""
 
-#: includes/class-backend.php:340
+#: includes/class-backend.php:350
 msgid "Cache TTL"
 msgstr ""
 
-#: includes/class-backend.php:344
-#: includes/class-backend.php:1321
+#: includes/class-backend.php:354
+#: includes/class-backend.php:1341
 msgid "Disabled"
 msgstr ""
 
-#: includes/class-backend.php:347
+#: includes/class-backend.php:357
 msgid "1 hour"
 msgstr ""
 
-#: includes/class-backend.php:350
+#: includes/class-backend.php:360
 msgid "2 hours"
 msgstr ""
 
-#: includes/class-backend.php:353
+#: includes/class-backend.php:363
 msgid "4 hours"
 msgstr ""
 
-#: includes/class-backend.php:356
+#: includes/class-backend.php:366
 msgid "8 hours"
 msgstr ""
 
-#: includes/class-backend.php:358
+#: includes/class-backend.php:368
 msgid "24 hours"
 msgstr ""
 
-#: includes/class-backend.php:361
+#: includes/class-backend.php:371
 msgid "How long to cache recommendation results. Higher values improve performance on high-traffic stores."
 msgstr ""
 
-#: includes/class-backend.php:365
+#: includes/class-backend.php:375
 msgid "Behavioral tracking"
 msgstr ""
 
-#: includes/class-backend.php:370
-#: includes/class-backend.php:432
+#: includes/class-backend.php:380
+#: includes/class-backend.php:442
 msgid "All visitors"
 msgstr ""
 
-#: includes/class-backend.php:373
-#: includes/class-backend.php:435
+#: includes/class-backend.php:383
+#: includes/class-backend.php:445
 msgid "Logged-in users only"
 msgstr ""
 
-#: includes/class-backend.php:377
+#: includes/class-backend.php:387
 msgid "For high-traffic stores, tracking only logged-in users significantly reduces server load and database growth."
 msgstr ""
 
-#: includes/class-backend.php:381
+#: includes/class-backend.php:391
 msgid "Data retention"
 msgstr ""
 
-#: includes/class-backend.php:386
+#: includes/class-backend.php:396
 msgid "7 days"
 msgstr ""
 
-#: includes/class-backend.php:389
+#: includes/class-backend.php:399
 msgid "14 days"
 msgstr ""
 
-#: includes/class-backend.php:392
+#: includes/class-backend.php:402
 msgid "30 days"
 msgstr ""
 
-#: includes/class-backend.php:395
+#: includes/class-backend.php:405
 msgid "60 days"
 msgstr ""
 
-#: includes/class-backend.php:398
+#: includes/class-backend.php:408
 msgid "90 days"
 msgstr ""
 
-#: includes/class-backend.php:401
+#: includes/class-backend.php:411
 msgid "180 days"
 msgstr ""
 
-#: includes/class-backend.php:404
+#: includes/class-backend.php:414
 msgid "365 days"
 msgstr ""
 
-#: includes/class-backend.php:408
+#: includes/class-backend.php:418
 msgid "Behavioral data and sessions older than this will be automatically deleted daily. Shorter retention reduces database size."
 msgstr ""
 
-#: includes/class-backend.php:418
+#: includes/class-backend.php:428
 msgid "Personalized Recommendations"
 msgstr ""
 
-#: includes/class-backend.php:421
+#: includes/class-backend.php:431
 msgid "Personalized recommendations based on user browsing history and purchase behavior. Shown as a popup once per session on any page (except product pages). Shortcode: [wpcrc_for_you]"
 msgstr ""
 
-#: includes/class-backend.php:425
+#: includes/class-backend.php:435
 msgid "Show popup"
 msgstr ""
 
-#: includes/class-backend.php:438
+#: includes/class-backend.php:448
 msgid "Guests only"
 msgstr ""
 
-#: includes/class-backend.php:445
+#: includes/class-backend.php:455
 msgid "Popup delay"
 msgstr ""
 
-#: includes/class-backend.php:451
+#: includes/class-backend.php:461
 msgid "Seconds to wait before showing the popup after page load."
 msgstr ""
 
-#: includes/class-backend.php:456
-#: includes/class-backend.php:641
-#: includes/class-backend.php:761
-#: includes/class-backend.php:855
+#: includes/class-backend.php:466
+#: includes/class-backend.php:651
+#: includes/class-backend.php:771
+#: includes/class-backend.php:865
 msgid "Products to show"
-msgstr ""
-
-#: includes/class-backend.php:465
-#: includes/class-backend.php:652
-#: includes/class-backend.php:769
-#: includes/class-backend.php:873
-msgid "Layout"
-msgstr ""
-
-#: includes/class-backend.php:469
-#: includes/class-backend.php:656
-#: includes/class-backend.php:773
-#: includes/class-backend.php:878
-#: includes/class-widget.php:175
-msgid "Grid"
-msgstr ""
-
-#: includes/class-backend.php:472
-#: includes/class-backend.php:659
-#: includes/class-backend.php:776
-#: includes/class-backend.php:881
-msgid "Carousel"
 msgstr ""
 
 #: includes/class-backend.php:475
 #: includes/class-backend.php:662
 #: includes/class-backend.php:779
-#: includes/class-backend.php:884
+#: includes/class-backend.php:883
+msgid "Layout"
+msgstr ""
+
+#: includes/class-backend.php:479
+#: includes/class-backend.php:666
+#: includes/class-backend.php:783
+#: includes/class-backend.php:888
+#: includes/class-widget.php:175
+msgid "Grid"
+msgstr ""
+
+#: includes/class-backend.php:482
+#: includes/class-backend.php:669
+#: includes/class-backend.php:786
+#: includes/class-backend.php:891
+msgid "Carousel"
+msgstr ""
+
+#: includes/class-backend.php:485
+#: includes/class-backend.php:672
+#: includes/class-backend.php:789
+#: includes/class-backend.php:894
 #: includes/class-widget.php:176
 msgid "List"
 msgstr ""
 
-#: includes/class-backend.php:482
-#: includes/class-backend.php:670
-#: includes/class-backend.php:786
-#: includes/class-backend.php:891
+#: includes/class-backend.php:492
+#: includes/class-backend.php:680
+#: includes/class-backend.php:796
+#: includes/class-backend.php:901
 msgid "Columns"
 msgstr ""
 
-#: includes/class-backend.php:490
-#: includes/class-backend.php:677
-#: includes/class-backend.php:793
-#: includes/class-backend.php:898
+#: includes/class-backend.php:500
+#: includes/class-backend.php:687
+#: includes/class-backend.php:803
+#: includes/class-backend.php:908
 msgid "Pinned products"
 msgstr ""
 
-#: includes/class-backend.php:495
-#: includes/class-backend.php:682
-#: includes/class-backend.php:798
-#: includes/class-backend.php:902
-#: includes/class-backend.php:1603
+#: includes/class-backend.php:505
+#: includes/class-backend.php:692
+#: includes/class-backend.php:808
+#: includes/class-backend.php:912
+#: includes/class-backend.php:1623
 msgid "Search for products&hellip;"
 msgstr ""
 
-#: includes/class-backend.php:507
+#: includes/class-backend.php:517
 msgid "These products will always appear at the top of the personalized recommendations list."
 msgstr ""
 
-#: includes/class-backend.php:513
+#: includes/class-backend.php:523
 msgid "Icon"
 msgstr ""
 
-#: includes/class-backend.php:519
+#: includes/class-backend.php:529
 msgid "Emoji or text icon displayed in the popup hero section."
 msgstr ""
 
-#: includes/class-backend.php:524
+#: includes/class-backend.php:534
 msgid "Hero name"
 msgstr ""
 
-#: includes/class-backend.php:528
+#: includes/class-backend.php:538
 #: includes/class-wpcrc.php:1441
 msgid "Picked For You"
 msgstr ""
 
-#: includes/class-backend.php:531
+#: includes/class-backend.php:541
 msgid "Main heading in the popup hero panel."
 msgstr ""
 
-#: includes/class-backend.php:536
+#: includes/class-backend.php:546
 msgid "Hero description"
 msgstr ""
 
-#: includes/class-backend.php:540
+#: includes/class-backend.php:550
 #: includes/class-wpcrc.php:1442
 msgid "Based on your browsing history"
 msgstr ""
 
-#: includes/class-backend.php:543
+#: includes/class-backend.php:553
 msgid "Subtitle text below the hero name."
 msgstr ""
 
-#: includes/class-backend.php:548
-#: includes/class-backend.php:699
-#: includes/class-backend.php:815
-#: includes/class-backend.php:919
+#: includes/class-backend.php:558
+#: includes/class-backend.php:709
+#: includes/class-backend.php:825
+#: includes/class-backend.php:929
 msgid "Products heading"
 msgstr ""
 
-#: includes/class-backend.php:552
-#: includes/class-backend.php:703
+#: includes/class-backend.php:562
+#: includes/class-backend.php:713
 #: includes/class-widget.php:21
 #: includes/class-widget.php:142
 #: includes/class-wpcrc.php:828
@@ -462,509 +462,517 @@ msgstr ""
 msgid "Recommended for you"
 msgstr ""
 
-#: includes/class-backend.php:555
+#: includes/class-backend.php:565
 msgid "Heading above the product list in the popup body."
 msgstr ""
 
-#: includes/class-backend.php:560
+#: includes/class-backend.php:570
 msgid "Exclude pages"
 msgstr ""
 
-#: includes/class-backend.php:565
+#: includes/class-backend.php:575
 msgid "Search for pages&hellip;"
 msgstr ""
 
-#: includes/class-backend.php:577
+#: includes/class-backend.php:587
 msgid "The popup will not appear on the selected pages. Product pages are always excluded."
 msgstr ""
 
-#: includes/class-backend.php:588
+#: includes/class-backend.php:598
 msgid "Product Page Recommendations"
 msgstr ""
 
-#: includes/class-backend.php:591
+#: includes/class-backend.php:601
 msgid "Product-specific recommendations merged from enabled algorithms (co-purchase, co-view, category, etc.). Shortcode: [wpcrc_product]"
 msgstr ""
 
-#: includes/class-backend.php:595
-#: includes/class-backend.php:837
+#: includes/class-backend.php:605
+#: includes/class-backend.php:847
 msgid "Position"
 msgstr ""
 
-#: includes/class-backend.php:600
-#: includes/class-backend.php:727
-#: includes/class-backend.php:743
-#: includes/class-backend.php:840
+#: includes/class-backend.php:610
+#: includes/class-backend.php:737
+#: includes/class-backend.php:753
+#: includes/class-backend.php:850
 msgid "None"
 msgstr ""
 
-#: includes/class-backend.php:603
+#: includes/class-backend.php:613
 msgid "Below add-to-cart button"
 msgstr ""
 
-#: includes/class-backend.php:606
+#: includes/class-backend.php:616
 msgid "Below product meta"
 msgstr ""
 
-#: includes/class-backend.php:609
-#: includes/class-backend.php:843
+#: includes/class-backend.php:619
+#: includes/class-backend.php:853
 msgid "Below product summary"
 msgstr ""
 
-#: includes/class-backend.php:612
-#: includes/class-backend.php:846
+#: includes/class-backend.php:622
+#: includes/class-backend.php:856
 msgid "Before related products"
 msgstr ""
 
-#: includes/class-backend.php:615
-#: includes/class-backend.php:849
+#: includes/class-backend.php:625
+#: includes/class-backend.php:859
 msgid "After related products"
 msgstr ""
 
-#: includes/class-backend.php:618
+#: includes/class-backend.php:628
 msgid "Override native related"
 msgstr ""
 
-#: includes/class-backend.php:621
+#: includes/class-backend.php:631
 msgid "In a new tab"
 msgstr ""
 
-#: includes/class-backend.php:624
+#: includes/class-backend.php:634
 msgid "In a popup"
 msgstr ""
 
-#: includes/class-backend.php:631
+#: includes/class-backend.php:641
 msgid "Popup idle delay"
 msgstr ""
 
-#: includes/class-backend.php:637
+#: includes/class-backend.php:647
 msgid "Show popup after this many seconds of user inactivity."
 msgstr ""
 
-#: includes/class-backend.php:648
+#: includes/class-backend.php:658
 msgid "Total number of recommended products to display (merged from all algorithms)."
 msgstr ""
 
-#: includes/class-backend.php:666
+#: includes/class-backend.php:676
 msgid "Grid uses WooCommerce product cards. Carousel adds horizontal scrolling. List shows a compact vertical list."
 msgstr ""
 
-#: includes/class-backend.php:694
+#: includes/class-backend.php:704
 msgid "These products will always appear at the top of the product page recommendations list."
 msgstr ""
 
-#: includes/class-backend.php:706
+#: includes/class-backend.php:716
 msgid "Heading above the product recommendations list. Leave empty to use default."
 msgstr ""
 
-#: includes/class-backend.php:716
+#: includes/class-backend.php:726
 msgid "Cart & Checkout Recommendations"
 msgstr ""
 
-#: includes/class-backend.php:719
+#: includes/class-backend.php:729
 msgid "Recommendations for all products in the cart, merged and deduplicated. Uses the same algorithms as Product Page. Shortcode: [wpcrc_cart]"
 msgstr ""
 
-#: includes/class-backend.php:723
+#: includes/class-backend.php:733
 msgid "Position on Cart page"
 msgstr ""
 
-#: includes/class-backend.php:729
+#: includes/class-backend.php:739
 msgid "Before cross-sells"
 msgstr ""
 
-#: includes/class-backend.php:731
+#: includes/class-backend.php:741
 msgid "After cross-sells"
 msgstr ""
 
-#: includes/class-backend.php:733
+#: includes/class-backend.php:743
 msgid "Override native cross-sells"
 msgstr ""
 
-#: includes/class-backend.php:739
+#: includes/class-backend.php:749
 msgid "Position on Checkout page"
 msgstr ""
 
-#: includes/class-backend.php:746
+#: includes/class-backend.php:756
 msgid "Before order review"
 msgstr ""
 
-#: includes/class-backend.php:749
+#: includes/class-backend.php:759
 msgid "After order review"
 msgstr ""
 
-#: includes/class-backend.php:752
+#: includes/class-backend.php:762
 msgid "Before customer details"
 msgstr ""
 
-#: includes/class-backend.php:755
+#: includes/class-backend.php:765
 msgid "After customer details"
 msgstr ""
 
-#: includes/class-backend.php:810
+#: includes/class-backend.php:820
 msgid "These products will always appear at the top of the cart page recommendations list."
 msgstr ""
 
-#: includes/class-backend.php:819
+#: includes/class-backend.php:829
 #: includes/class-wpcrc.php:1631
 #: includes/class-wpcrc.php:1686
 #: includes/class-wpcrc.php:1711
 msgid "You might also like"
 msgstr ""
 
-#: includes/class-backend.php:822
+#: includes/class-backend.php:832
 msgid "Heading above the cart recommendations list. Leave empty to use default."
 msgstr ""
 
-#: includes/class-backend.php:831
+#: includes/class-backend.php:841
 msgid "Trending Now"
 msgstr ""
 
-#: includes/class-backend.php:833
+#: includes/class-backend.php:843
 msgid "Most popular products across the store using time-decay scoring on views, add-to-carts, and purchases. Shortcode: [wpcrc_trending]"
 msgstr ""
 
-#: includes/class-backend.php:863
+#: includes/class-backend.php:873
 msgid "Time window (days)"
 msgstr ""
 
-#: includes/class-backend.php:869
+#: includes/class-backend.php:879
 msgid "Recent events within this window are weighted higher."
 msgstr ""
 
-#: includes/class-backend.php:914
+#: includes/class-backend.php:924
 msgid "These products will always appear at the top of the trending list."
 msgstr ""
 
-#: includes/class-backend.php:923
+#: includes/class-backend.php:933
 #: includes/class-wpcrc.php:1563
 #: includes/class-wpcrc.php:1601
 msgid "Trending now"
 msgstr ""
 
-#: includes/class-backend.php:926
+#: includes/class-backend.php:936
 msgid "Heading above the trending products list. Leave empty to use default."
 msgstr ""
 
-#: includes/class-backend.php:936
+#: includes/class-backend.php:946
 msgid "Algorithm Sources"
 msgstr ""
 
-#: includes/class-backend.php:938
+#: includes/class-backend.php:948
 msgid "Products from enabled algorithms are merged into a single list. Products appearing in more algorithms rank higher."
 msgstr ""
 
-#: includes/class-backend.php:942
+#: includes/class-backend.php:952
 msgid "Customers also bought"
 msgstr ""
 
-#: includes/class-backend.php:953
+#: includes/class-backend.php:963
 msgid "Based on order history co-purchase patterns."
 msgstr ""
 
-#: includes/class-backend.php:957
+#: includes/class-backend.php:967
 msgid "Customers also viewed"
 msgstr ""
 
-#: includes/class-backend.php:968
+#: includes/class-backend.php:978
 msgid "Based on browsing session co-view data."
 msgstr ""
 
-#: includes/class-backend.php:972
+#: includes/class-backend.php:982
 msgid "Based on Save for Later"
 msgstr ""
 
-#: includes/class-backend.php:980
+#: includes/class-backend.php:990
 msgid "Products saved for later by the same users."
 msgstr ""
 
-#: includes/class-backend.php:984
+#: includes/class-backend.php:994
 msgid "Requires WPC Save for Later"
 msgstr ""
 
-#: includes/class-backend.php:991
+#: includes/class-backend.php:1001
 msgid "Based on Wishlist"
 msgstr ""
 
-#: includes/class-backend.php:999
+#: includes/class-backend.php:1009
 msgid "Products wishlisted by the same users."
 msgstr ""
 
-#: includes/class-backend.php:1003
+#: includes/class-backend.php:1013
 msgid "Requires WPC Smart Wishlist"
 msgstr ""
 
-#: includes/class-backend.php:1010
+#: includes/class-backend.php:1020
 msgid "Based on Compare"
 msgstr ""
 
-#: includes/class-backend.php:1018
+#: includes/class-backend.php:1028
 msgid "Products compared together in the same session."
 msgstr ""
 
-#: includes/class-backend.php:1022
+#: includes/class-backend.php:1032
 msgid "Requires WPC Smart Compare"
 msgstr ""
 
-#: includes/class-backend.php:1029
+#: includes/class-backend.php:1039
 msgid "Best sellers in category"
 msgstr ""
 
-#: includes/class-backend.php:1040
+#: includes/class-backend.php:1050
 msgid "Fallback: top sellers from the same category."
 msgstr ""
 
-#: includes/class-backend.php:1044
+#: includes/class-backend.php:1054
 msgid "On sale in category"
 msgstr ""
 
-#: includes/class-backend.php:1051
+#: includes/class-backend.php:1061
 msgid "Products currently on sale in the same category."
 msgstr ""
 
-#: includes/class-backend.php:1055
+#: includes/class-backend.php:1065
 #: includes/class-wpcrc.php:1915
 msgid "Recently viewed"
 msgstr ""
 
-#: includes/class-backend.php:1066
+#: includes/class-backend.php:1076
 msgid "Tracked via browser localStorage."
 msgstr ""
 
-#: includes/class-backend.php:1076
+#: includes/class-backend.php:1086
 msgid "Priority Rules"
 msgstr ""
 
-#: includes/class-backend.php:1078
+#: includes/class-backend.php:1088
 msgid "Rules modify recommendation scores. Products matching a rule can be boosted, penalized, or excluded. Drag to reorder — rules are applied from top to bottom."
 msgstr ""
 
-#: includes/class-backend.php:1089
+#: includes/class-backend.php:1099
 #: templates/admin/statistics.php:21
 msgid "Premium Feature"
 msgstr ""
 
-#: includes/class-backend.php:1092
+#: includes/class-backend.php:1102
 msgid "Priority Rules Execution is Available in Premium"
 msgstr ""
 
-#: includes/class-backend.php:1095
+#: includes/class-backend.php:1105
 msgid "You can create, customize, and save priority rules below. However, scoring adjustments and product exclusion rules are executed exclusively in the Premium version. All rules configured here will be automatically applied when you upgrade to Premium."
 msgstr ""
 
-#: includes/class-backend.php:1099
+#: includes/class-backend.php:1109
 #: templates/admin/statistics.php:35
 msgid "Upgrade to Premium"
 msgstr ""
 
-#: includes/class-backend.php:1122
+#: includes/class-backend.php:1132
 msgid "Add New Rule"
 msgstr ""
 
-#: includes/class-backend.php:1151
+#: includes/class-backend.php:1147
+msgid "WPC Smart Recommendations Settings"
+msgstr ""
+
+#: includes/class-backend.php:1148
+msgid "Import / Export"
+msgstr ""
+
+#: includes/class-backend.php:1171
 msgid "Drag to reorder"
 msgstr ""
 
-#: includes/class-backend.php:1160
+#: includes/class-backend.php:1180
 msgid "If"
 msgstr ""
 
-#: includes/class-backend.php:1164
+#: includes/class-backend.php:1184
 msgid "Product age (days)"
 msgstr ""
 
-#: includes/class-backend.php:1167
-#: includes/class-backend.php:1410
+#: includes/class-backend.php:1187
+#: includes/class-backend.php:1430
 msgid "Price"
 msgstr ""
 
-#: includes/class-backend.php:1170
+#: includes/class-backend.php:1190
 msgid "Stock quantity"
 msgstr ""
 
-#: includes/class-backend.php:1173
+#: includes/class-backend.php:1193
 msgid "On sale"
 msgstr ""
 
-#: includes/class-backend.php:1176
+#: includes/class-backend.php:1196
 msgid "Featured"
 msgstr ""
 
-#: includes/class-backend.php:1179
+#: includes/class-backend.php:1199
 msgid "Category (IDs)"
 msgstr ""
 
-#: includes/class-backend.php:1182
+#: includes/class-backend.php:1202
 msgid "Tag (IDs)"
 msgstr ""
 
-#: includes/class-backend.php:1185
+#: includes/class-backend.php:1205
 msgid "Product type"
 msgstr ""
 
-#: includes/class-backend.php:1204
+#: includes/class-backend.php:1224
 msgid "then"
 msgstr ""
 
-#: includes/class-backend.php:1208
+#: includes/class-backend.php:1228
 msgid "Boost %"
 msgstr ""
 
-#: includes/class-backend.php:1211
+#: includes/class-backend.php:1231
 msgid "Penalize %"
 msgstr ""
 
-#: includes/class-backend.php:1214
+#: includes/class-backend.php:1234
 msgid "Exclude"
 msgstr ""
 
-#: includes/class-backend.php:1223
+#: includes/class-backend.php:1243
 msgid "Remove"
 msgstr ""
 
-#: includes/class-backend.php:1263
+#: includes/class-backend.php:1283
 msgid "Data Status"
 msgstr ""
 
-#: includes/class-backend.php:1266
+#: includes/class-backend.php:1286
 msgid "Recommendation pairs"
 msgstr ""
 
-#: includes/class-backend.php:1270
+#: includes/class-backend.php:1290
 msgid "Behavioral events"
 msgstr ""
 
-#: includes/class-backend.php:1274
+#: includes/class-backend.php:1294
 msgid "Sessions tracked"
 msgstr ""
 
-#: includes/class-backend.php:1278
+#: includes/class-backend.php:1298
 msgid "Interest scores"
 msgstr ""
 
-#: includes/class-backend.php:1293
+#: includes/class-backend.php:1313
 msgid "Scheduled Jobs"
 msgstr ""
 
-#: includes/class-backend.php:1296
+#: includes/class-backend.php:1316
 msgid "Next computation"
 msgstr ""
 
-#: includes/class-backend.php:1300
+#: includes/class-backend.php:1320
 msgid "Next cleanup"
 msgstr ""
 
-#: includes/class-backend.php:1304
+#: includes/class-backend.php:1324
 msgid "Next score aggregation"
 msgstr ""
 
-#: includes/class-backend.php:1311
+#: includes/class-backend.php:1331
 msgid "Cache Status"
 msgstr ""
 
-#: includes/class-backend.php:1315
+#: includes/class-backend.php:1335
 msgid "Cached entries"
 msgstr ""
 
-#: includes/class-backend.php:1320
+#: includes/class-backend.php:1340
 msgid "TTL"
 msgstr ""
 
-#: includes/class-backend.php:1325
+#: includes/class-backend.php:1345
 msgid "External object cache"
 msgstr ""
 
-#: includes/class-backend.php:1326
-#: includes/class-backend.php:1336
-#: includes/class-backend.php:1341
 #: includes/class-backend.php:1346
+#: includes/class-backend.php:1356
+#: includes/class-backend.php:1361
+#: includes/class-backend.php:1366
 msgid "Active"
 msgstr ""
 
-#: includes/class-backend.php:1326
+#: includes/class-backend.php:1346
 msgid "Not detected"
 msgstr ""
 
-#: includes/class-backend.php:1332
+#: includes/class-backend.php:1352
 msgid "WPC Plugin Integrations"
 msgstr ""
 
-#: includes/class-backend.php:1335
+#: includes/class-backend.php:1355
 msgid "Smart Wishlist"
 msgstr ""
 
-#: includes/class-backend.php:1336
-#: includes/class-backend.php:1341
-#: includes/class-backend.php:1346
+#: includes/class-backend.php:1356
+#: includes/class-backend.php:1361
+#: includes/class-backend.php:1366
 msgid "Not installed"
 msgstr ""
 
-#: includes/class-backend.php:1340
+#: includes/class-backend.php:1360
 msgid "Smart Compare"
 msgstr ""
 
-#: includes/class-backend.php:1345
+#: includes/class-backend.php:1365
 msgid "Save for Later"
 msgstr ""
 
-#: includes/class-backend.php:1361
+#: includes/class-backend.php:1381
 msgid "Preview Recommendations"
 msgstr ""
 
-#: includes/class-backend.php:1363
+#: includes/class-backend.php:1383
 msgid "Select a user and product to preview the recommendations that would be generated."
 msgstr ""
 
-#: includes/class-backend.php:1367
+#: includes/class-backend.php:1387
 msgid "User"
 msgstr ""
 
-#: includes/class-backend.php:1370
+#: includes/class-backend.php:1390
 msgid "Search for a user..."
 msgstr ""
 
-#: includes/class-backend.php:1376
+#: includes/class-backend.php:1396
 msgid "Personalization is based on this user's browsing and purchase history."
 msgstr ""
 
-#: includes/class-backend.php:1380
-#: includes/class-backend.php:1409
+#: includes/class-backend.php:1400
+#: includes/class-backend.php:1429
 msgid "Product"
 msgstr ""
 
-#: includes/class-backend.php:1383
+#: includes/class-backend.php:1403
 msgid "Search for a product..."
 msgstr ""
 
-#: includes/class-backend.php:1391
+#: includes/class-backend.php:1411
 msgid "Generate Preview"
 msgstr ""
 
-#: includes/class-backend.php:1402
+#: includes/class-backend.php:1422
 msgid "Results"
 msgstr ""
 
-#: includes/class-backend.php:1408
+#: includes/class-backend.php:1428
 msgid "Image"
 msgstr ""
 
-#: includes/class-backend.php:1411
+#: includes/class-backend.php:1431
 msgid "Score"
 msgstr ""
 
-#: includes/class-backend.php:1412
+#: includes/class-backend.php:1432
 msgid "Sources"
 msgstr ""
 
-#: includes/class-backend.php:1430
+#: includes/class-backend.php:1450
 msgid "Permission denied."
 msgstr ""
 
-#: includes/class-backend.php:1599
+#: includes/class-backend.php:1619
 msgid "Manual recommendations"
 msgstr ""
 
-#: includes/class-backend.php:1616
+#: includes/class-backend.php:1636
 msgid "These products will always appear first in recommendations for this product, overriding algorithm results. Drag to reorder."
 msgstr ""
 

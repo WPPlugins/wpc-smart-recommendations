@@ -15,6 +15,7 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
 
         function __construct() {
             add_action( 'admin_init', [ $this, 'register_settings' ] );
+            add_filter( 'pre_update_option', [ $this, 'last_saved' ], 10, 2 );
             add_action( 'admin_menu', [ $this, 'admin_menu' ] );
             add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue_scripts' ] );
             add_filter( 'plugin_action_links', [ $this, 'action_links' ], 10, 2 );
@@ -39,6 +40,15 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
                     'type'              => 'array',
                     'sanitize_callback' => [ Wpcrc_Helper::class, 'sanitize_array' ],
             ] );
+        }
+
+        function last_saved( $value, $option ) {
+            if ( $option == 'wpcrc_settings' ) {
+                $value['_last_saved']    = current_time( 'timestamp' );
+                $value['_last_saved_by'] = get_current_user_id();
+            }
+
+            return $value;
         }
 
         function admin_menu() {
@@ -1125,7 +1135,17 @@ if ( ! class_exists( 'Wpcrc_Backend' ) ) {
                 </div>
 
                 <div class="wpcrc-submit-row">
-                    <?php submit_button( '', 'primary', 'submit', false ); ?>
+                    <?php
+                    submit_button( '', 'primary', 'submit', false );
+
+                    if ( function_exists( 'wpc_last_saved' ) ) {
+                        wpc_last_saved( WPCRC_Helper::get_settings() );
+                    }
+                    ?>
+                    <a class="wpclever_export wpcrc-export-btn"
+                       data-key="wpcrc_settings"
+                       data-name="<?php esc_attr_e( 'WPC Smart Recommendations Settings', 'wpc-smart-recommendations' ); ?>"><span
+                                class="dashicons dashicons-database-export"></span> <?php esc_html_e( 'Import / Export', 'wpc-smart-recommendations' ); ?></a>
                 </div>
             </form>
             <?php

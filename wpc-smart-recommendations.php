@@ -8,7 +8,7 @@ Author URI: https://wpclever.net
 Text Domain: wpc-smart-recommendations
 Domain Path: /languages/
 Requires Plugins: woocommerce
-Version: 1.1.0
+Version: 1.1.1
 Requires at least: 5.9
 WC requires at least: 3.0
 WC tested up to: 11.1
@@ -18,7 +18,7 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 defined('ABSPATH') || exit;
 
-!defined('WPCRC_VERSION') && define('WPCRC_VERSION', '1.1.0');
+!defined('WPCRC_VERSION') && define('WPCRC_VERSION', '1.1.1');
 !defined('WPCRC_FILE') && define('WPCRC_FILE', __FILE__);
 !defined('WPCRC_URI') && define('WPCRC_URI', plugin_dir_url(__FILE__));
 !defined('WPCRC_DIR') && define('WPCRC_DIR', plugin_dir_path(__FILE__));

@@ -18,7 +18,8 @@
 }
 
 .wpcrc-settings-wrap {
-    font-family: 'Inter', -apple-system, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    width: 90%;
     max-width: 960px;
     margin: 20px auto;
     color: var(--wpcrc-text);
@@ -128,6 +129,7 @@
 
 .wpcrc-nav-container {
     display: flex;
+    margin-bottom: -2px;
 }
 
 .wpcrc-nav-item {
@@ -284,6 +286,38 @@
     vertical-align: top;
 }
 
+.wpcrc-form-table select,
+.wpcrc-form-table input[type="text"],
+.wpcrc-form-table input[type="number"],
+.wpcrc-form-table input[type="url"],
+.wpcrc-form-table textarea {
+    min-width: 200px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #374151;
+    background-color: #fff;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wpcrc-form-table select:focus,
+.wpcrc-form-table input[type="text"]:focus,
+.wpcrc-form-table input[type="number"]:focus,
+.wpcrc-form-table input[type="url"]:focus,
+.wpcrc-form-table textarea:focus {
+    border-color: var(--wpcrc-primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    outline: none;
+}
+
+.wpcrc-form-table input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--wpcrc-primary);
+}
+
 .wpcrc-form-table .description {
     font-size: 12.5px;
     color: var(--wpcrc-muted);
@@ -298,20 +332,25 @@
 
 /* ──── Submit ───────────────────────────────────────────────── */
 .wpcrc-submit-row {
-    margin-top: 24px;
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
 .wpcrc-submit-row #submit,
 #wpcrc-run-test {
     background: var(--wpcrc-primary) !important;
     border: none !important;
-    padding: 12px 36px !important;
+    padding: 12px 40px !important;
     height: auto !important;
     font-weight: 700 !important;
     border-radius: 8px !important;
     font-size: 14px !important;
-    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2) !important;
-    transition: all 0.2s !important;
+    font-family: inherit !important;
+    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, .2) !important;
+    transition: all .2s !important;
+    cursor: pointer;
     color: #fff !important;
 }
 
@@ -319,7 +358,22 @@
 #wpcrc-run-test:hover {
     background: var(--wpcrc-primary-dark) !important;
     transform: translateY(-1px) !important;
-    box-shadow: 0 6px 12px -1px rgba(16, 185, 129, 0.3) !important;
+    box-shadow: 0 6px 12px -1px rgba(16, 185, 129, .3) !important;
+}
+
+.wpcrc-submit-row .wpc-last-saved {
+    color: #6b7280;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.wpcrc-submit-row .wpc-last-saved .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: var(--wpcrc-primary);
 }
 
 /* ──── Statistics ────────────────────────────────────────────── */
@@ -1245,4 +1299,61 @@
     .wpcrc-settings-status-badge {
         align-self: flex-start;
     }
+}
+
+/* === Select2 / selectWoo === */
+.wpcrc-settings-wrap .select2-container,
+.wpclever_settings_page .select2-container {
+    width: 100% !important;
+}
+
+.wpcrc-settings-wrap .select2-container--default .select2-selection--multiple,
+.wpcrc-settings-wrap .select2-container--default .select2-selection--single {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 2px 6px;
+    min-height: 35px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.wpcrc-settings-wrap .select2-container--default.select2-container--focus .select2-selection--multiple,
+.wpcrc-settings-wrap .select2-container--default.select2-container--focus .select2-selection--single {
+    border-color: var(--wpcrc-primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.wpcrc-settings-wrap .select2-container--default .select2-search__field {
+    box-shadow: none !important;
+}
+
+/* === Export Button === */
+.wpcrc-export-btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    color: #64748b;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.wpcrc-export-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+}
+
+.wpcrc-export-btn:hover {
+    border-color: var(--wpcrc-primary);
+    color: var(--wpcrc-primary);
+    background: #f8fafc;
 }
